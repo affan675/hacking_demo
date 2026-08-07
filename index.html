@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZXfilms - Download Latest Movies Free</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0c0c0c;
+      color: #ddd;
+    }
+    header {
+      background: #b30000;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 0 20px rgba(179,0,0,0.6);
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 2px 2px 5px black;
+    }
+    .insecure-badge {
+      background: #ffcc00;
+      color: #000;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-weight: bold;
+      animation: blink 1s infinite;
+    }
+    @keyframes blink {
+      0% { opacity: 1; }
+      50% { opacity: 0.3; }
+      100% { opacity: 1; }
+    }
+    .movie-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      padding: 30px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .movie-card {
+      background: #1a1a1a;
+      border-radius: 10px;
+      overflow: hidden;
+      text-align: center;
+      padding: 15px;
+      transition: transform 0.2s;
+      border: 1px solid #333;
+    }
+    .movie-card:hover { transform: scale(1.03); border-color: #b30000; }
+    .movie-poster {
+      background: linear-gradient(45deg, #444, #222);
+      height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: #aaa;
+      margin-bottom: 10px;
+      border-radius: 8px;
+    }
+    .movie-title {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+    .download-btn {
+      background: #b30000;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .download-btn:hover { background: #ff1a1a; }
+    footer {
+      text-align: center;
+      color: #666;
+      margin: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">🎬 ZXfilms</div>
+    <div class="insecure-badge">⚠️ NOT SECURE</div>
+  </header>
+
+  <div class="movie-grid">
+    <!-- Movie cards injected via JS -->
+  </div>
+
+  <footer>Free movies – no registration. Click to download!</footer>
+
+  <script>
+    const movies = [
+      { title: "Action Hero 2026", emoji: "💥" },
+      { title: "Space Adventure", emoji: "🚀" },
+      { title: "Haunted Mansion", emoji: "👻" },
+      { title: "Love in Paris", emoji: "❤️" },
+      { title: "Cyber Heist", emoji: "💻" },
+      { title: "Jungle Quest", emoji: "🌴" }
+    ];
+
+    const grid = document.querySelector('.movie-grid');
+    movies.forEach(movie => {
+      const card = document.createElement('div');
+      card.className = 'movie-card';
+      card.innerHTML = `
+        <div class="movie-poster">${movie.emoji}</div>
+        <div class="movie-title">${movie.title}</div>
+        <a href="verify.html" class="download-btn">Download 1080p</a>
+      `;
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
